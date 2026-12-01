@@ -5,6 +5,21 @@ import Link from "next/link";
 
 const faqs = [
   {
+    question: "À quelles structures s'adresse Cockpit ?",
+    answer:
+      "Aux structures qui accompagnent des personnes avec de nombreux intervenants autour d'elles : services d'aide à domicile (SAAD), services de soins à domicile (SSIAD, SAD mixtes), résidences services seniors et habitats inclusifs. Le principe est le même partout : chaque intervenant raconte son passage à voix haute, Cockpit le trace et le partage à la bonne personne.",
+  },
+  {
+    question: "Cockpit remplace-t-il notre dossier de soins ou notre logiciel métier ?",
+    answer:
+      "Non. Cockpit est un carnet de liaison vocal : il capte et partage ce qui se dit autour de la personne accompagnée. Votre dossier de soins, vos plannings et votre facturation restent vos outils de référence.",
+  },
+  {
+    question: "Comment fonctionne la gestion technique dans une résidence ou un habitat inclusif ?",
+    answer:
+      "Le même QR code posé dans le logement ou les espaces partagés sert aussi à signaler une panne. L'équipe décrit le problème à voix haute (fuite, éclairage, volet, ascenseur…), Cockpit crée la demande, l'attribue et la suit jusqu'à sa clôture. Chaque logement garde son historique.",
+  },
+  {
     question: "Dois-je changer de logiciel de gestion pour utiliser Cockpit ?",
     answer:
       "Non, et c'est le principe même de Cockpit. Vos plannings, votre facturation et votre télégestion restent exactement là où ils sont. Cockpit se branche sur vos outils existants (Ximi, Ogust, Arche, Apologic...) via notre API et vient capter ce qu'ils ne voient pas : les appels, les mails, les SMS et ce qui se dit au domicile.",
@@ -52,7 +67,7 @@ const faqs = [
   {
     question: "Quel est le modèle tarifaire de Cockpit ?",
     answer:
-      "Cockpit fonctionne sur abonnement mensuel, sans engagement longue durée. Le tarif dépend du périmètre déployé et du nombre d'utilisateurs actifs. Contactez-nous pour un devis adapté à votre structure.",
+      "Cockpit est gratuit pendant la phase pilote. Ensuite, il fonctionne sur abonnement mensuel, sans engagement longue durée. Le tarif dépend du périmètre déployé et du nombre d'utilisateurs actifs. Contactez-nous pour un devis adapté à votre structure.",
   },
 ];
 

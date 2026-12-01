@@ -9,10 +9,14 @@ export default function Footer() {
         <div className="grid gap-10 lg:grid-cols-[1.4fr_repeat(3,1fr)]">
           <div>
             <Logo dark />
-            <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/50">{footer.description}</p>
-            <p className="mt-4 text-sm font-medium text-[#a8d660]">{footer.tagline}</p>
+            <p className="mt-4 text-sm font-semibold text-[#a8d660]">{footer.tagline}</p>
+            <p className="mt-2 max-w-xs text-sm leading-relaxed text-white/50">{footer.description}</p>
+            <div className="mt-6 flex flex-wrap gap-2 text-xs text-white/50">
+              <span className="rounded-full border border-white/15 px-2.5 py-1">Hébergement HDS</span>
+              <span className="rounded-full border border-white/15 px-2.5 py-1">Conforme RGPD</span>
+              <span className="rounded-full border border-white/15 px-2.5 py-1">🇫🇷 Données en France</span>
+            </div>
           </div>
-
           {footer.columns.map((col) => (
             <div key={col.title}>
               <p className="text-xs font-semibold uppercase tracking-wider text-white/40">{col.title}</p>
@@ -28,14 +32,8 @@ export default function Footer() {
             </div>
           ))}
         </div>
-
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 sm:flex-row">
+        <div className="mt-12 border-t border-white/10 pt-6">
           <p className="text-xs text-white/40">{footer.copyright}</p>
-          <div className="flex items-center gap-3 text-xs text-white/40">
-            <span className="rounded-full border border-white/15 px-2.5 py-1">Certifié HDS</span>
-            <span className="rounded-full border border-white/15 px-2.5 py-1">Conforme RGPD</span>
-            <span className="rounded-full border border-white/15 px-2.5 py-1">🇫🇷 Données en France</span>
-          </div>
         </div>
       </div>
     </footer>

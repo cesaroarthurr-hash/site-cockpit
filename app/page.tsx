@@ -1,16 +1,18 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import TrustedBy from "@/components/TrustedBy";
+import SectorPicker from "@/components/SectorPicker";
+import VocalDemo from "@/components/VocalDemo";
 import VideoSection from "@/components/VideoSection";
-import Problem from "@/components/Problem";
-import SolutionHub from "@/components/SolutionHub";
-import AppShowcase from "@/components/AppShowcase";
-import FeatureTabs from "@/components/FeatureTabs";
-import Compliance from "@/components/Compliance";
-import Comparison from "@/components/Comparison";
-import Modules from "@/components/Modules";
-import Onboarding from "@/components/Onboarding";
+import Traceability from "@/components/Traceability";
+import ModuleTabs from "@/components/ModuleTabs";
+import Options from "@/components/Options";
+import KeyFacts from "@/components/KeyFacts";
+import ProofTimeline from "@/components/ProofTimeline";
+import Security from "@/components/Security";
 import Integrations from "@/components/Integrations";
+import Onboarding from "@/components/Onboarding";
+import Faq from "@/components/Faq";
 import FinalCTA from "@/components/FinalCTA";
 import Footer from "@/components/Footer";
 
@@ -20,19 +22,22 @@ export default function Home() {
       <Navbar />
       <Hero />
       <TrustedBy />
+      {/* Pour qui : SAAD, SSIAD, lieux de vie */}
+      <SectorPicker />
+      {/* Le cœur : le CR vocal */}
+      <VocalDemo />
       <VideoSection />
-      <Problem />
-      <SolutionHub />
-      {/* Capter : d'où vient l'information */}
-      <AppShowcase />
-      {/* Exploiter : ce que vous en faites */}
-      <FeatureTabs />
-      {/* Prouver */}
-      <Compliance />
-      <Comparison />
-      <Modules />
-      <Onboarding />
+      <Traceability />
+      {/* Ce que l'on en fait */}
+      <ModuleTabs />
+      <ProofTimeline />
+      <Options />
+      <KeyFacts />
+      {/* Confiance */}
+      <Security />
       <Integrations />
+      <Onboarding />
+      <Faq />
       <FinalCTA />
       <Footer />
     </main>

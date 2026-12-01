@@ -68,7 +68,7 @@ export default function VideoSection() {
   if (hiddenOnline) return null;
 
   return (
-    <section id="video" className="bg-gradient-to-b from-white to-gray-50/60 py-24">
+    <section id="video" className="bg-gradient-to-b from-white to-gray-50/60 pb-24">
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <Reveal className="mx-auto max-w-3xl text-center">
           <p className="text-xs font-semibold uppercase tracking-wider text-[#8DC63F]">

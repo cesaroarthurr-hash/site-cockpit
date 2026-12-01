@@ -1,0 +1,92 @@
+"use client";
+
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { modules } from "@/lib/content";
+import SectionHeading from "./ui/SectionHeading";
+import Icon, { type IconName } from "./ui/Icon";
+import { moduleMocks } from "./mocks/Mocks";
+
+export default function ModuleTabs({
+  only,
+  eyebrow = modules.eyebrow,
+  headline = modules.headline,
+  highlight = modules.highlight,
+  subheadline = modules.subheadline,
+  showFor = true,
+}: {
+  only?: string[];
+  eyebrow?: string;
+  headline?: string;
+  highlight?: string;
+  subheadline?: string;
+  showFor?: boolean;
+}) {
+  const tabs = only ? only.map((k) => modules.tabs.find((t) => t.key === k)!).filter(Boolean) : modules.tabs;
+  const [active, setActive] = useState(tabs[0].key);
+  const tab = tabs.find((t) => t.key === active)!;
+  const Mock = moduleMocks[tab.key];
+
+  return (
+    <section id={modules.id} className="bg-brand-50/60 py-24">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <SectionHeading eyebrow={eyebrow} headline={headline} highlight={highlight} subheadline={subheadline} />
+
+        <div role="tablist" className="mt-12 flex flex-wrap justify-center gap-2">
+          {tabs.map((t) => (
+            <button
+              key={t.key}
+              role="tab"
+              aria-selected={t.key === active}
+              onClick={() => setActive(t.key)}
+              className={`relative inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors ${
+                t.key === active ? "text-white" : "bg-white text-gray-600 ring-1 ring-gray-900/5 hover:text-gray-900"
+              }`}
+            >
+              {t.key === active && (
+                <motion.span layoutId={`module-pill-${only?.join("") ?? "all"}`} className="absolute inset-0 rounded-full bg-night" transition={{ type: "spring", duration: 0.45 }} />
+              )}
+              <Icon name={t.icon as IconName} className={`relative h-4 w-4 ${t.key === active ? "text-[#8DC63F]" : ""}`} />
+              <span className="relative">{t.tab}</span>
+            </button>
+          ))}
+        </div>
+
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={tab.key}
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.35 }}
+            className="mt-10 grid items-center gap-12 rounded-3xl bg-white p-6 shadow-sm ring-1 ring-gray-900/5 sm:p-10 lg:grid-cols-2"
+          >
+            <div>
+              <div className="flex flex-wrap items-center gap-2">
+                <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-600">{tab.eyebrow}</p>
+                {showFor && tab.for !== "Tous secteurs" && (
+                  <span className="rounded-full bg-amber-50 px-2.5 py-0.5 text-[10px] font-bold text-amber-700">{tab.for}</span>
+                )}
+              </div>
+              <h3 className="mt-3 font-display text-2xl font-extrabold leading-tight text-gray-900 sm:text-3xl">{tab.title}</h3>
+              <p className="mt-4 leading-relaxed text-gray-500">{tab.description}</p>
+              <ul className="mt-6 space-y-3">
+                {tab.bullets.map((b) => (
+                  <li key={b} className="flex items-start gap-3 text-sm font-medium text-gray-800">
+                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-50">
+                      <Icon name="check" className="h-3 w-3 text-brand-600" />
+                    </span>
+                    {b}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="rounded-2xl bg-gradient-to-br from-brand-100/70 to-brand-50 px-6 py-10 sm:px-10">
+              <Mock />
+            </div>
+          </motion.div>
+        </AnimatePresence>
+      </div>
+    </section>
+  );
+}

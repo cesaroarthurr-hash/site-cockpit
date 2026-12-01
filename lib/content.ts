@@ -1,65 +1,60 @@
 // ============================================================
-// CONTENT.TS — Tout le contenu du site en un seul endroit
-// Règle d'écriture : une idée par bloc, 3 puces max,
-// phrases de 12 à 20 mots. Pas de paragraphe au-delà de 2 phrases.
+// CONTENT.TS — Tout le contenu de la page d'accueil en un seul endroit.
+// Le contenu propre à chaque secteur (SAAD, SSIAD, lieux de vie)
+// est dans lib/sectors.ts.
+// Règle d'écriture : une idée par bloc, phrases de 12 à 20 mots.
 // ============================================================
 
 export const siteConfig = {
   name: "Cockpit",
   brand: "SAHANEST",
   fullName: "Cockpit",
-  tagline: "Le hub de coordination et de preuve de l'aide à domicile",
+  tagline: "Le carnet de liaison vocal, boosté à l'IA",
   description:
-    "Cockpit capte vos appels, vos e-mails et ce qui se dit au domicile. Tout arrive dans la fiche du bénéficiaire et alimente votre suivi HAS. Sans ressaisie, sans changer d'outil. Certifié HDS, conforme RGPD.",
+    "Chaque intervenant raconte son passage à voix haute. Cockpit rédige le compte rendu, le trace dans le dossier de la personne et le partage à l'équipe et aux proches. Pour les SAAD, SSIAD, résidences seniors et habitats inclusifs. Hébergement HDS, données en France.",
   url: "https://cockpit-care.com",
   ogImage: "/og-image.png",
   twitter: "@sahanest",
 };
 
-// ─── NAVIGATION (méga-menu) ──────────────────────────────────
+// ─── NAVIGATION ──────────────────────────────────────────────
 export const nav = {
   cta: "Demander une démo",
+  callback: "Être rappelé",
+  trustStrip: ["Hébergement certifié HDS", "Conforme RGPD", "Données en France"],
   menus: [
     {
-      label: "Le produit",
+      label: "Solutions",
       columns: [
         {
-          title: "Capter",
+          title: "Par structure",
           links: [
-            { label: "Connexion", href: "#connexion", desc: "Vos appels et vos e-mails" },
-            { label: "CR vocal", href: "#cr-vocal", desc: "Un QR code au domicile" },
-            { label: "Famille", href: "#famille", desc: "Les proches suivent chaque visite" },
-            { label: "Analyse", href: "#analyse", desc: "L'essentiel par e-mail" },
-          ],
-        },
-        {
-          title: "Exploiter",
-          links: [
-            { label: "Fiche bénéficiaire", href: "#capacites", desc: "Tout l'historique en un lieu" },
-            { label: "Réclamations", href: "#capacites", desc: "Captées et qualifiées" },
-            { label: "Évaluations & PAP", href: "#capacites", desc: "Sans la paperasse" },
-            { label: "Réconciliation HAS", href: "#has", desc: "La preuve au fil de l'eau" },
+            { label: "Aide à domicile", href: "/aide-a-domicile", desc: "SAAD · SAD aide", icon: "home" },
+            { label: "Soins à domicile", href: "/soins-a-domicile", desc: "SSIAD · SAD", icon: "stethoscope" },
+            { label: "Lieux de vie", href: "/lieux-de-vie", desc: "Résidences seniors · Habitats inclusifs", icon: "building" },
           ],
         },
       ],
     },
     {
-      label: "La plateforme",
+      label: "Produit",
       columns: [
         {
-          title: "Confiance",
+          title: "Le cœur",
           links: [
-            { label: "Sécurité & conformité", href: "#confiance", desc: "HDS · RGPD · souverain" },
-            { label: "Intégrations", href: "#integrations", desc: "Outlook, Aircall, Ximi…" },
-            { label: "Déploiement", href: "#accompagnement", desc: "Actif en deux heures" },
+            { label: "CR vocal", href: "/#cr-vocal", desc: "Un QR code, la voix fait le reste" },
+            { label: "Traçabilité du dialogue", href: "/#tracabilite", desc: "Un fil unique par personne" },
           ],
         },
         {
-          title: "Comprendre",
+          title: "Les modules",
           links: [
-            { label: "Comment ça marche", href: "#solution", desc: "Le parcours de l'information" },
-            { label: "Avec ou sans Cockpit", href: "#comparatif", desc: "Ce qui change concrètement" },
-            { label: "Options terrain", href: "#modules", desc: "Aller plus loin" },
+            { label: "Points de vigilance", href: "/#modules", desc: "Chute, fatigue, refus de soins" },
+            { label: "Famille", href: "/#modules", desc: "Les proches rassurés" },
+            { label: "Synthèse direction", href: "/#modules", desc: "L'essentiel par e-mail" },
+            { label: "Preuve et évaluation", href: "/#evaluation", desc: "Prêt pour l'évaluation HAS" },
+            { label: "Plans d'action", href: "/#modules", desc: "Du signal à la clôture" },
+            { label: "Gestion technique", href: "/#modules", desc: "Les pannes suivies (lieux de vie)" },
           ],
         },
       ],
@@ -70,11 +65,11 @@ export const nav = {
         {
           title: "Aller plus loin",
           links: [
-            { label: "Notre histoire", href: "/notre-histoire", desc: "Qui sommes-nous" },
+            { label: "Sécurité & conformité", href: "/#securite", desc: "HDS · RGPD · France" },
+            { label: "Déploiement", href: "/#deploiement", desc: "Opérationnel en deux heures" },
             { label: "FAQ", href: "/faq", desc: "Vos questions, nos réponses" },
+            { label: "Notre histoire", href: "/notre-histoire", desc: "Qui sommes-nous" },
             { label: "Contact", href: "/contact", desc: "Parler à l'équipe" },
-            { label: "Mentions légales", href: "/mentions-legales", desc: "" },
-            { label: "Confidentialité", href: "/confidentialite", desc: "" },
           ],
         },
       ],
@@ -84,50 +79,24 @@ export const nav = {
 
 // ─── HERO ────────────────────────────────────────────────────
 export const hero = {
-  eyebrow: "COORDINATION ET PREUVE · AIDE À DOMICILE",
-  headline: "Chaque échange tracé.",
-  highlight: "Chaque preuve prête.",
+  eyebrow: "LE CARNET DE LIAISON VOCAL, BOOSTÉ À L'IA",
+  headline: "Vos équipes parlent.",
+  highlight: "Cockpit transmet.",
   subheadline:
-    "Cockpit capte vos appels, vos e-mails et ce qui se dit au domicile. Tout arrive dans la fiche du bénéficiaire. Sans ressaisie, sans changer d'outil.",
-  cta: {
-    primary: "Demander une démo",
-    secondary: "Voir comment ça marche",
-  },
-  badges: [
-    { label: "Certifié HDS", sub: "Données de santé" },
-    { label: "Actif en 2 heures", sub: "Aucune migration" },
-    { label: "Souverain", sub: "Hébergé en France" },
+    "Chaque intervenant raconte son passage à voix haute. Cockpit rédige le compte rendu, le trace dans le dossier et le partage à l'équipe, aux proches et aux soignants.",
+  cta: { primary: "Demander une démo", secondary: "Être rappelé" },
+  audiences: [
+    { label: "Aide à domicile", href: "/aide-a-domicile" },
+    { label: "Soins à domicile", href: "/soins-a-domicile" },
+    { label: "Résidences seniors", href: "/lieux-de-vie" },
+    { label: "Habitats inclusifs", href: "/lieux-de-vie" },
   ],
+  badges: ["Hébergement HDS", "Données en France", "Conforme RGPD"],
 };
 
-// ─── VIDÉO DE PRÉSENTATION ───────────────────────────────────
-// Pour mettre la vraie vidéo en ligne : renseigner "src" ci-dessous.
-//   · YouTube  → https://www.youtube.com/watch?v=XXXX  (ou https://youtu.be/XXXX)
-//   · Vimeo    → https://vimeo.com/123456789
-//   · Fichier  → /videos/presentation.mp4  (déposé dans le dossier public/)
-// Tant que "src" est vide, l'emplacement réservé reste affiché.
-export const video = {
-  eyebrow: "EN DEUX MINUTES",
-  headline: "Cockpit expliqué",
-  highlight: "en deux minutes.",
-  subheadline:
-    "De l'appel du matin et du salon du bénéficiaire jusqu'à votre dossier d'évaluation.",
-  src: "",
-  poster: "",
-  // Tant que "src" est vide, la section reste visible en local (pour voir la mise
-  // en page) mais masquée sur le site en ligne, afin qu'aucun visiteur ne tombe
-  // sur un encadré vide. Passer à true pour l'afficher malgré tout.
-  showPlaceholderOnline: false,
-  media: {
-    label: "Vidéo de présentation Cockpit",
-    hint: "Disponible prochainement",
-  },
-};
-
-// ─── LOGOS / TRACTION ────────────────────────────────────────
+// ─── LOGOS ───────────────────────────────────────────────────
 export const trustedBy = {
   headline: "Ils utilisent déjà Cockpit",
-  subheadline: "Des services d'aide à domicile qui tracent chaque échange.",
   logos: [
     { name: "Junior Senior", src: "/logos/junior-senior.png" },
     { name: "Senior Compagnie", src: "/logos/images.png" },
@@ -136,389 +105,274 @@ export const trustedBy = {
   ],
 };
 
-// ─── CONSTAT / PROBLÈME ──────────────────────────────────────
-export const problem = {
-  eyebrow: "LE CONSTAT",
-  headline: "Votre logiciel métier gère les plannings.",
-  headlineHighlight: "Il ne voit pas le reste.",
-  subheadline:
-    "Les appels, les mails, les retours du terrain : l'information qui compte circule hors de vos outils. Elle disparaît.",
-  pains: [
-    {
-      icon: "phone",
-      title: "Dix canaux, aucun dossier",
-      description:
-        "Un appel, un SMS, un mail, une remarque d'auxiliaire. Chacun atterrit ailleurs. Aucun ne rejoint la fiche.",
-    },
-    {
-      icon: "notebook",
-      title: "Le domicile reste muet",
-      description:
-        "L'auxiliaire voit tout. Entre deux interventions, elle n'a ni le temps ni l'outil pour l'écrire.",
-    },
-    {
-      icon: "shield",
-      title: "L'évaluation arrive trop vite",
-      description:
-        "Il faut reconstituer des mois d'accompagnement de mémoire. Les preuves existent. Nulle part.",
-    },
-  ],
+// ─── VIDÉO DE PRÉSENTATION ───────────────────────────────────
+// Renseigner "src" (YouTube, Vimeo ou /videos/fichier.mp4) pour l'afficher.
+// Tant que "src" est vide, la section est masquée en production.
+export const video = {
+  eyebrow: "EN DEUX MINUTES",
+  headline: "Cockpit expliqué",
+  highlight: "en deux minutes.",
+  subheadline: "Du QR code scanné à la nouvelle reçue par la famille.",
+  src: "",
+  poster: "",
+  showPlaceholderOnline: false,
+  media: { label: "Vidéo de présentation Cockpit", hint: "Disponible prochainement" },
 };
 
-// ─── SOLUTION / HUB ──────────────────────────────────────────
-export const solution = {
-  eyebrow: "LA SOLUTION",
-  headline: "Tout ce qui se dit autour du bénéficiaire,",
-  highlights: ["capté", "rangé"],
-  headlineEnd: "au même endroit.",
+// ─── SÉLECTEUR DE SECTEUR ────────────────────────────────────
+// Les onglets reprennent lib/sectors.ts (titre, constats, intervenants).
+export const sectorPicker = {
+  eyebrow: "POUR QUI",
+  headline: "Une même façon de transmettre,",
+  highlight: "adaptée à votre structure.",
   subheadline:
-    "Cockpit récupère vos flux existants, y ajoute le compte rendu du domicile, et alimente votre suivi HAS.",
-  hub: {
-    title: "Cockpit",
-    subtitle: "La fiche du bénéficiaire, alimentée par tout ce qui l'entoure.",
-    aiBadge: "Alimente le suivi HAS",
-    aiPoints: [
-      "Parcours tracé de chaque bénéficiaire",
-      "Transmissions entre professionnels",
-      "Plans d'action et preuves classées",
+    "Domicile, soins ou lieu de vie : autour de chaque personne, beaucoup de monde à coordonner. Cockpit relie tout ce monde, sans imposer un logiciel à chacun.",
+};
+
+// ─── CR VOCAL (démo pas à pas) ───────────────────────────────
+export const vocal = {
+  id: "cr-vocal",
+  eyebrow: "MODULE CR VOCAL",
+  headline: "Chacun parle.",
+  highlight: "Cockpit trace.",
+  subheadline:
+    "Un QR code posé au domicile ou dans le logement. Aucune application à installer, aucun compte à créer.",
+  steps: [
+    {
+      n: "01",
+      title: "Il scanne le QR code",
+      desc: "À l'entrée du domicile ou du logement. Ouvert à tous les intervenants, quelle que soit leur structure.",
+    },
+    {
+      n: "02",
+      title: "Il raconte son passage",
+      desc: "À voix haute, comme à un collègue. Moins d'une minute, sans formulaire ni ressaisie.",
+    },
+    {
+      n: "03",
+      title: "L'IA rédige et range",
+      desc: "Le compte rendu est structuré, l'essentiel ressort, et il arrive dans le dossier de la personne.",
+    },
+    {
+      n: "04",
+      title: "Toute l'équipe est informée",
+      desc: "Collègues, coordination et proches (avec l'accord de la personne) reçoivent la bonne information.",
+    },
+  ],
+  qualities: [
+    { icon: "play", title: "Rapide", desc: "Un compte rendu dicté en quelques secondes." },
+    { icon: "chat", title: "Naturel", desc: "On parle comme à un collègue, mains libres." },
+    { icon: "check", title: "Complet", desc: "L'IA transcrit et fait ressortir l'essentiel." },
+  ],
+  demo: {
+    person: "Jeanne Martin",
+    author: "Sophie · auxiliaire de vie",
+    time: "9 h 12",
+    transcript:
+      "« Alors Jeanne a pris son petit-déj mais pas en entier, elle a eu des vertiges en se levant. Sinon elle avait le moral, on a parlé de sa fille qui vient dimanche. »",
+    summary: [
+      { icon: "check", text: "Petit-déjeuner pris en partie" },
+      { icon: "alert", text: "Vertiges au lever", vigilance: true },
+      { icon: "heart", text: "Moral : bon · visite de sa fille dimanche" },
+    ],
+    tags: ["Repas", "Vigilance · Vertiges", "Moral"],
+    shared: [
+      { who: "Coordination", what: "Vigilance ouverte · notifiée" },
+      { who: "Infirmier libéral", what: "Visible dans le carnet" },
+      { who: "Sa fille", what: "Des nouvelles de Jeanne" },
     ],
   },
-  actors: [
-    {
-      key: "terrain",
-      role: "Le domicile",
-      position: "CR vocal Cockpit",
-      color: "#8DC63F",
-      verbs: "Scanne · Raconte · C'est rangé",
-      description: "L'intervenant scanne le QR code et raconte sa visite. Le compte rendu s'écrit tout seul.",
-    },
-    {
-      key: "telephonie",
-      role: "Appels & SMS",
-      position: "Votre téléphonie",
-      color: "#3B82F6",
-      verbs: "Journal · Résumé · Rattachement",
-      description: "Journal d'appels, résumé de chaque conversation et SMS rejoignent le bon bénéficiaire.",
-    },
-    {
-      key: "messagerie",
-      role: "E-mails",
-      position: "Votre messagerie",
-      color: "#8B5CF6",
-      verbs: "Reçus · Envoyés · Pièces jointes",
-      description: "Les e-mails et leurs pièces jointes rejoignent le dossier. Personne n'a rien à transférer.",
-    },
-    {
-      key: "entourage",
-      role: "Proches & partenaires",
-      position: "Autour du bénéficiaire",
-      color: "#F59E0B",
-      verbs: "Signale · Réagit · Alimente",
-      description: "Retours des familles et observations des soignants arrivent dans le même fil.",
-    },
-  ],
 };
 
-// ─── CAPTATION (cartes empilées) ─────────────────────────────
-export const apps = {
-  eyebrow: "D'OÙ VIENT L'INFORMATION",
-  headline: "Quatre sources.",
-  highlight: "Une seule fiche.",
+// ─── TRAÇABILITÉ DU DIALOGUE ─────────────────────────────────
+export const tracability = {
+  id: "tracabilite",
+  eyebrow: "TRAÇABILITÉ DU DIALOGUE",
+  headline: "Chaque échange, tracé",
+  highlight: "sur le tableau de bord de la personne.",
   subheadline:
-    "Cockpit capte ce qui circule déjà dans vos outils, et ce qui n'était écrit nulle part.",
-  items: [
-    {
-      id: "connexion",
-      key: "connexion",
-      color: "#3B82F6",
-      eyebrow: "MODULE CONNEXION",
-      sidebarTitle: "Connexion",
-      sidebarDesc: "Vos outils restent les mêmes.",
-      title: "Vos outils restent les mêmes. Cockpit s'y branche.",
-      description:
-        "Connexion par API à votre messagerie et à votre téléphonie. L'information existante est récupérée, sans ressaisie.",
-      steps: [
-        { n: "01", title: "Messagerie connectée", desc: "Outlook, Gmail : e-mails reçus, envoyés et pièces jointes." },
-        { n: "02", title: "Téléphonie connectée", desc: "Aircall, Ringover : journal d'appels, résumés et SMS." },
-        { n: "03", title: "Rattachement automatique", desc: "Chaque échange rejoint le bon bénéficiaire." },
-      ],
-      stats: [
-        { value: "API", label: "branchée sur vos outils" },
-        { value: "0", label: "double saisie" },
-        { value: "0", label: "migration forcée" },
-      ],
-      media: { label: "Module Connexion", hint: "Vidéo / capture à intégrer" },
-    },
-    {
-      id: "cr-vocal",
-      key: "vocal",
-      color: "#8DC63F",
-      eyebrow: "MODULE CR VOCAL",
-      sidebarTitle: "CR vocal",
-      sidebarDesc: "Un QR code, et la voix fait le reste.",
-      title: "Vos équipes parlent. Le compte rendu s'écrit.",
-      description:
-        "Un QR code posé au domicile. Chaque intervenant scanne, raconte sa visite, et c'est terminé.",
-      steps: [
-        { n: "01", title: "Il scanne le QR code", desc: "Posé au domicile. Aucune application à installer." },
-        { n: "02", title: "Il raconte sa visite", desc: "À voix haute, dans ses mots. Aucun formulaire." },
-        { n: "03", title: "L'IA rédige et range", desc: "Le compte rendu arrive dans la fiche du bénéficiaire." },
-      ],
-      stats: [
-        { value: "< 1 min", label: "par compte rendu" },
-        { value: "Zéro app", label: "à installer" },
-        { value: "Tous métiers", label: "auxiliaire, IDEL, kiné, médecin" },
-      ],
-      media: { label: "Module CR vocal", hint: "Vidéo / capture à intégrer" },
-    },
-    {
-      id: "famille",
-      key: "famille",
-      color: "#8B5CF6",
-      eyebrow: "MODULE FAMILLE",
-      sidebarTitle: "Famille",
-      sidebarDesc: "Les proches suivent chaque visite.",
-      title: "Les proches suivent chaque visite.",
-      description:
-        "Après chaque intervention, la famille reçoit les nouvelles. Elle écoute un résumé audio et réagit directement.",
-      steps: [
-        { n: "01", title: "Des nouvelles en temps réel", desc: "Après chaque intervention, sans appeler le bureau." },
-        { n: "02", title: "Un résumé audio", desc: "Les dernières visites racontées en quelques minutes." },
-        { n: "03", title: "Une réponse dans le fil", desc: "Les proches réagissent. L'échange reste tracé." },
-      ],
-      stats: [
-        { value: "Temps réel", label: "après chaque visite" },
-        { value: "Audio", label: "résumé à écouter" },
-        { value: "1 fil", label: "tracé, jamais dix canaux" },
-      ],
-      media: { label: "Module Famille", hint: "Vidéo / capture à intégrer" },
-    },
-    {
-      id: "analyse",
-      key: "analyse",
-      color: "#F59E0B",
-      eyebrow: "ANALYSE & SYNTHÈSE",
-      sidebarTitle: "Analyse",
-      sidebarDesc: "L'essentiel par e-mail.",
-      title: "Vos managers reçoivent l'essentiel par e-mail.",
-      description:
-        "Cockpit analyse les échanges de la semaine et isole ce qui demande une attention. Aucune connexion nécessaire.",
-      steps: [
-        { n: "01", title: "Il analyse tout", desc: "Comptes rendus, appels, SMS et e-mails de la période." },
-        { n: "02", title: "Il isole l'important", desc: "Seulement ce qui sort de l'ordinaire." },
-        { n: "03", title: "Il l'envoie par e-mail", desc: "Lu depuis la boîte mail, sans se connecter." },
-      ],
-      stats: [
-        { value: "E-mail", label: "aucune connexion" },
-        { value: "Hebdo", label: "ou à votre rythme" },
-        { value: "Ciblé", label: "l'essentiel, rien d'autre" },
-      ],
-      media: { label: "Bilan de la semaine", hint: "Vidéo / capture à intégrer" },
-    },
+    "Comptes rendus vocaux, appels, SMS et e-mails arrivent sur une même ligne de temps. Personne n'a rien à recopier.",
+  bullets: [
+    { title: "Un fil unique par personne", desc: "Équipe, intervenants extérieurs et proches sur le même fil." },
+    { title: "Qui a dit quoi, et quand", desc: "Un historique vérifiable, retrouvé en un clic." },
+    { title: "Un carnet de liaison commun", desc: "Même entre structures qui n'ont pas le même logiciel." },
   ],
+  card: {
+    initials: "JM",
+    name: "Jeanne Martin",
+    meta: "84 ans · Aide au lever, repas, courses",
+    filters: ["Tout", "CR vocaux", "Appels", "SMS", "E-mails"],
+    rows: [
+      { when: "Aujourd'hui 9 h 12", source: "CR vocal", who: "Sophie, auxiliaire", text: "Repas pris en partie. Vertiges au lever.", vigilance: true },
+      { when: "Hier 18 h 40", source: "Appel · Aircall", who: "Sa fille", text: "Résumé : demande un point sur la fatigue de sa mère." },
+      { when: "Hier 14 h 05", source: "SMS", who: "Infirmier libéral", text: "Passage décalé à 16 h jeudi." },
+      { when: "14 mars", source: "E-mail · Outlook", who: "Conseil départemental", text: "Renouvellement du plan d'aide APA." },
+    ],
+    vigilance: { title: "Vertiges au lever", desc: "Ouverte il y a 2 h. Responsable de secteur notifiée." },
+  },
 };
 
-// ─── EXPLOITATION (onglets) ──────────────────────────────────
-export const featureTabs = {
-  eyebrow: "CE QUE VOUS EN FAITES",
-  headline: "L'information captée",
-  highlight: "travaille pour vous.",
-  subheadline:
-    "Une fois rassemblés, les échanges alimentent votre dossier, vos réclamations et vos évaluations.",
+// ─── MODULES (onglets) ───────────────────────────────────────
+export const modules = {
+  id: "modules",
+  eyebrow: "LES MODULES COCKPIT",
+  headline: "Une information captée,",
+  highlight: "qui travaille pour vous.",
+  subheadline: "Activez les modules utiles à votre structure. Ils partagent tous le même fil.",
   tabs: [
     {
-      key: "fiche",
-      icon: "doc",
-      tab: "Fiche bénéficiaire",
-      color: "#3B82F6",
-      eyebrow: "FICHE BÉNÉFICIAIRE",
-      title: "Tout l'historique d'un bénéficiaire, en un seul endroit.",
+      key: "vigilance",
+      tab: "Points de vigilance",
+      icon: "alert",
+      eyebrow: "MODULE POINTS DE VIGILANCE",
+      title: "Un point d'attention signalé, suivi jusqu'à sa clôture.",
       description:
-        "Comptes rendus, appels, SMS, e-mails et documents sur une même ligne de temps. Accessible à toute l'équipe.",
+        "L'intervenant dicte son compte rendu. L'IA repère ce qui mérite une attention : chute, fatigue, refus de soins… Le responsable est notifié tout de suite.",
       bullets: [
-        "Une ligne de temps par bénéficiaire",
-        "GIR, plan d'aide, contacts des aidants",
-        "Accès limité, consultation tracée",
+        "Repéré automatiquement dans le compte rendu",
+        "Responsable notifié, plan d'action suivi jusqu'à sa clôture",
+        "On ne découvre plus un problème trois semaines plus tard",
       ],
-      media: { label: "Fiche bénéficiaire", hint: "Vidéo / capture à intégrer" },
+      for: "Tous secteurs",
     },
     {
-      key: "reclamations",
-      icon: "bell",
-      tab: "Réclamations",
-      color: "#F59E0B",
-      eyebrow: "RÉCLAMATIONS",
-      title: "Transformez chaque réclamation en plan d'action.",
+      key: "proches",
+      tab: "Famille",
+      icon: "family",
+      eyebrow: "MODULE FAMILLE",
+      title: "Le travail de vos équipes, enfin visible par les proches.",
       description:
-        "Un appel entrant. Un mail reçu. L'IA détecte la réclamation, la qualifie et propose un plan d'action.",
+        "Après chaque passage, les proches reçoivent les nouvelles, avec l'accord de la personne : « Repas pris avec appétit », « Un moment de discussion agréable ».",
       bullets: [
-        "Détectée dans les appels et les mails",
-        "Qualifiée selon une grille de gravité",
-        "Publiée après validation du responsable",
+        "Des nouvelles après chaque passage, sans appeler l'agence",
+        "Un résumé audio des dernières visites, même à distance",
+        "Ils réagissent depuis leur téléphone, l'échange reste tracé",
       ],
-      media: { label: "Réclamations", hint: "Vidéo / capture à intégrer" },
+      for: "Tous secteurs",
     },
     {
-      key: "evaluations",
-      icon: "check",
-      tab: "Évaluations & PAP",
-      color: "#8B5CF6",
-      eyebrow: "ÉVALUATIONS & PAP",
-      title: "Les évaluations conformes à la HAS, sans la paperasse.",
+      key: "synthese",
+      tab: "Synthèse direction",
+      icon: "chart",
+      eyebrow: "SYNTHÈSE POUR LA DIRECTION",
+      title: "Ce que la direction reçoit, sans se connecter.",
       description:
-        "Vos PAP et vos évaluations sont pré-rédigés depuis les échanges déjà captés. Vous relisez, vous validez.",
+        "Cockpit analyse chaque compte rendu, repère les points d'attention et dégage les tendances : humeur, activité. Vos équipes se concentrent sur les bonnes personnes, au bon moment.",
       bullets: [
-        "Générés depuis vos notes et vos appels",
-        "Aucune double saisie",
-        "Chaque document enrichit la fiche",
+        "Par e-mail, au rythme choisi : quotidien, hebdomadaire ou mensuel",
+        "Vigilances ouvertes depuis plus de 48 h, bénéficiaires sans compte rendu",
+        "Un PDF joint, archivable et transmissible à un financeur",
       ],
-      media: { label: "Évaluations & PAP", hint: "Vidéo / capture à intégrer" },
+      for: "Tous secteurs",
     },
     {
       key: "plans",
-      icon: "grid",
       tab: "Plans d'action",
-      color: "#8DC63F",
+      icon: "grid",
       eyebrow: "PLANS D'ACTION",
-      title: "Du signal à la clôture, sans rien perdre.",
+      title: "Du signal au plan d'action, sans rien perdre.",
       description:
-        "Cockpit propose, le responsable valide. Chaque action est attribuée, datée et suivie jusqu'au bout.",
+        "Cockpit croise les signaux du terrain et des proches, puis propose un plan. Le responsable valide.",
       bullets: [
         "Cockpit propose, le responsable valide",
         "Chaque action attribuée et datée",
         "Suivie jusqu'à sa clôture",
       ],
-      media: { label: "Plans d'action", hint: "Vidéo / capture à intégrer" },
+      for: "Tous secteurs",
+    },
+    {
+      key: "technique",
+      tab: "Gestion technique",
+      icon: "wrench",
+      eyebrow: "MODULE GESTION TECHNIQUE",
+      title: "Un signalement vocal, suivi jusqu'à la résolution.",
+      description:
+        "L'équipe scanne le QR code du logement ou des espaces partagés, décrit le problème à voix haute. Cockpit crée la demande et la suit.",
+      bullets: [
+        "Fuite, éclairage, volet, chauffage, ascenseur…",
+        "Demande créée, attribuée et suivie jusqu'à sa clôture",
+        "Un historique par logement, consultable en un clic",
+      ],
+      for: "Lieux de vie",
     },
   ],
 };
 
-// ─── RÉCONCILIATION HAS ──────────────────────────────────────
-export const compliance = {
-  eyebrow: "RÉCONCILIATION HAS",
-  headline: "Chaque échange est rattaché",
-  highlight: "au référentiel HAS.",
-  subheadline:
-    "Au moment où il se produit, pas la veille de l'évaluation.",
-  columns: { left: "Ce qui se passe", right: "Chapitre HAS concerné" },
-  rows: [
-    {
-      source: "CR vocal",
-      tone: "dark",
-      event: "Vertiges signalés au lever",
-      chapter: "1",
-      criterion: "Accompagnement à la santé",
-    },
-    {
-      source: "Appel",
-      tone: "light",
-      event: "La fille demande un point",
-      chapter: "1",
-      criterion: "Expression et participation de l'entourage",
-    },
-    {
-      source: "SMS",
-      tone: "light",
-      event: "L'infirmier décale son passage",
-      chapter: "2",
-      criterion: "Continuité et fluidité du parcours",
-    },
-    {
-      source: "Plan",
-      tone: "light",
-      event: "Plan d'action ouvert puis clos",
-      chapter: "3",
-      criterion: "Démarche qualité et gestion des risques",
-    },
-  ],
-  footnote: "Le jour de l'évaluation, les preuves sont déjà classées.",
-};
-
-// ─── COMPARATIF ──────────────────────────────────────────────
-export const comparison = {
-  eyebrow: "AVEC OU SANS COCKPIT",
-  headline: "Votre logiciel métier s'arrête",
-  highlight: "où commence la coordination.",
-  subheadline:
-    "Il gère le planning, la facturation et la télégestion. Cockpit gère tout le reste. Les deux sont complémentaires.",
-  columns: { with: "Avec Cockpit", without: "Sans Cockpit" },
-  rows: [
-    "Ce qui se dit au domicile est écrit et consultable",
-    "Chaque appel et chaque mail rejoint la fiche du bénéficiaire",
-    "Les réclamations sont captées, qualifiées et suivies",
-    "Les évaluations et les PAP sont pré-rédigés, sans double saisie",
-    "Les preuves HAS sont classées au fil de l'eau",
-  ],
-};
-
-// ─── OPTIONS TERRAIN ─────────────────────────────────────────
-export const modules = {
+// ─── OPTIONS ─────────────────────────────────────────────────
+export const options = {
   eyebrow: "OPTIONS",
   headline: "Allez plus loin",
-  highlight: "avec vos équipes.",
-  subheadline: "Trois options pour outiller le terrain.",
-  note: "Options co-construites avec nos structures pilotes",
+  highlight: "avec vos intervenants.",
   items: [
     {
+      label: "OPTION 1",
       icon: "play",
-      color: "#3B82F6",
-      title: "Préparation d'intervention",
-      desc: "Avant d'entrer, l'intervenant écoute un résumé audio : ce qui a été fait, ce qu'il reste à faire.",
-      stat: "Audio",
-      statLabel: "briefing avant la visite",
+      title: "Briefing avant passage",
+      desc: "Avant d'entrer, l'intervenant écoute un résumé audio : ce qui a été fait lors des derniers passages, et ce qu'il reste à faire.",
     },
     {
+      label: "OPTION 2",
       icon: "check",
-      color: "#8DC63F",
       title: "Plan d'action sur le terrain",
-      desc: "Les intervenants valident eux-mêmes les tâches réalisées. Le suivi se met à jour tout seul.",
-      stat: "Terrain",
-      statLabel: "validation depuis le domicile",
-    },
-    {
-      icon: "chat",
-      color: "#8B5CF6",
-      title: "Messagerie sécurisée",
-      desc: "Un fil par bénéficiaire, tracé et conforme RGPD. Ouvert aux intervenants extérieurs du dossier.",
-      stat: "1 fil",
-      statLabel: "par bénéficiaire",
+      desc: "Les équipes valident elles-mêmes les tâches du plan d'action une fois réalisées. Le suivi se met à jour tout seul.",
     },
   ],
 };
 
-// ─── DÉPLOIEMENT ─────────────────────────────────────────────
-export const onboarding = {
-  eyebrow: "DÉPLOIEMENT",
-  headline: "Déployé en",
-  highlight: "deux heures à peine.",
+// ─── CHIFFRES ────────────────────────────────────────────────
+// Indicateurs confirmés par SAHANEST (décembre 2026).
+export const keyFacts = {
+  eyebrow: "EN PRATIQUE",
+  headline: "Simple pour le terrain,",
+  highlight: "utile pour la direction.",
+  items: [
+    { value: "−15 %", label: "de turnover dans les équipes de nos structures clientes", featured: true },
+    { value: "< 1 min", label: "par compte rendu vocal" },
+    { value: "0", label: "application à installer pour les intervenants" },
+    { value: "2 h", label: "pour rendre une structure opérationnelle" },
+  ],
+};
+
+// ─── PREUVE ET ÉVALUATION ────────────────────────────────────
+export const proof = {
+  id: "evaluation",
+  eyebrow: "PREUVE ET ÉVALUATION",
+  headline: "Le jour de l'évaluation,",
+  highlight: "c'est déjà écrit.",
   subheadline:
-    "Aucun changement d'outil pour vos équipes. Ni migration, ni double saisie, ni formation longue.",
-  steps: [
-    {
-      n: "01",
-      title: "Cadrage",
-      desc: "Vous nous transmettez votre agence, vos équipes, vos bénéficiaires et vos outils.",
-    },
-    {
-      n: "02",
-      title: "Connexion",
-      desc: "Nous branchons votre messagerie et votre téléphonie, puis déposons les QR codes.",
-    },
-    {
-      n: "03",
-      title: "Déploiement",
-      desc: "Cockpit est actif. Vos équipes scannent, les premiers comptes rendus arrivent.",
-    },
+    "Tous les cinq ans, un évaluateur choisit une personne accompagnée et demande de reconstituer son parcours : qui est venu, quand, ce qui a été observé, ce qui a été fait. Avec Cockpit, tout est déjà dans son historique.",
+  events: [
+    { when: "4 au 28 mars", what: "22 interventions d'auxiliaires" },
+    { when: "11 mars, 18 h 40", what: "L'infirmière note une fatigue inhabituelle" },
+    { when: "16 mars, 9 h 12", what: "L'auxiliaire signale une chute" },
+    { when: "16 mars, 11 h 00", what: "Plan d'action ouvert par la responsable" },
+    { when: "26 mars, 20 h 05", what: "La fille remercie pour le suivi" },
+  ],
+  note: "Pensé dans la logique du référentiel d'évaluation HAS des ESSMS",
+};
+
+// ─── SÉCURITÉ ────────────────────────────────────────────────
+export const security = {
+  id: "securite",
+  eyebrow: "SÉCURITÉ & CONFORMITÉ",
+  headline: "Vos données de santé",
+  highlight: "restent en France.",
+  subheadline: "Une infrastructure pensée pour les données de santé, dès le premier jour.",
+  items: [
+    { icon: "shield", title: "Hébergement certifié HDS", desc: "Hébergeur de Données de Santé, certifié selon le référentiel de l'ANS." },
+    { icon: "lock", title: "Conforme RGPD", desc: "Accès limité par personne accompagnée, chaque consultation est tracée." },
+    { icon: "flag", title: "Données en France", desc: "Données stockées et traitées en France. Souveraineté garantie." },
+    { icon: "users", title: "La personne décide", desc: "Rien n'est partagé aux proches sans son accord. Vous gardez la main." },
   ],
 };
 
-// ─── INTÉGRATIONS & CERTIFICATIONS ───────────────────────────
+// ─── INTÉGRATIONS ────────────────────────────────────────────
 export const integrations = {
   eyebrow: "INTÉGRATIONS",
   headline: "Connecté à vos outils,",
   highlight: "pas à leur place.",
   subheadline:
-    "Vos plannings, votre facturation et votre télégestion restent exactement là où ils sont.",
+    "Vos plannings, votre facturation et votre télégestion restent là où ils sont. Cockpit capte ce qu'ils ne voient pas.",
   logos: [
     { name: "Ximi", src: "/logos/ximi.png" },
     { name: "Arche", src: "/logos/arche.png" },
@@ -528,85 +382,144 @@ export const integrations = {
     { name: "HubSpot", src: "/logos/hubspot.png" },
   ],
   channels: [
-    { title: "Messagerie", items: ["Outlook", "Gmail", "et autres"] },
-    { title: "Téléphonie", items: ["Aircall", "Ringover", "et autres"] },
+    { title: "Messagerie", items: ["Outlook", "Gmail"] },
+    { title: "Téléphonie", items: ["Aircall", "Ringover"] },
   ],
-  note: "Contactez-nous pour toute intégration spécifique.",
-  certifications: [
+  note: "Un autre logiciel ? Parlons-en.",
+};
+
+// ─── DÉPLOIEMENT ─────────────────────────────────────────────
+export const onboarding = {
+  id: "deploiement",
+  eyebrow: "DÉPLOIEMENT",
+  headline: "Opérationnel",
+  highlight: "en deux heures à peine.",
+  subheadline: "Ni migration, ni double saisie, ni formation. Cockpit s'ajoute à votre logiciel de planning.",
+  steps: [
     {
-      name: "Certifié HDS",
-      desc: "Hébergeur de Données de Santé, certifié par l'ANS.",
-      icon: "shield",
+      n: "01",
+      title: "Cadrage",
+      desc: "Vous nous transmettez les informations qui cadrent le déploiement : équipes, personnes accompagnées, intervenants et proches.",
+      checklist: ["Structure et équipes", "Bénéficiaires et secteurs", "Intervenants et proches"],
+      status: "Reçue",
     },
     {
-      name: "Conforme RGPD",
-      desc: "Accès limité par bénéficiaire, consultation tracée.",
-      icon: "lock",
+      n: "02",
+      title: "Installation",
+      desc: "Nous imprimons et envoyons les QR codes personnalisés, à poser au domicile ou dans les logements, puis nous ouvrons les accès.",
+      checklist: ["QR codes envoyés", "Intervenants activés", "Espace familles ouvert"],
+      status: "Envoyés",
     },
     {
-      name: "Souverain",
-      desc: "Données stockées et traitées en France.",
-      icon: "flag",
+      n: "03",
+      title: "Mise en service",
+      desc: "Cockpit est actif : vos équipes l'utilisent dès la prochaine visite, sans formation.",
+      checklist: ["Service actif", "Premiers CR reçus", "Synthèse programmée"],
+      status: "Actif",
     },
   ],
+  note: "Gratuit pendant la phase pilote · S'ajoute à votre logiciel de planning",
+};
+
+// ─── FAQ (accueil) ───────────────────────────────────────────
+export const homeFaq = {
+  eyebrow: "FAQ",
+  headline: "Vos questions,",
+  highlight: "nos réponses.",
+  items: [
+    {
+      q: "Faut-il changer de logiciel métier pour utiliser Cockpit ?",
+      a: "Non. Vos plannings, votre facturation et votre dossier restent là où ils sont. Cockpit capte ce qu'ils ne voient pas : ce qui se dit au domicile ou dans le logement, les appels, les SMS et les e-mails.",
+    },
+    {
+      q: "Nos intervenants sont peu à l'aise avec le numérique. Comment font-ils ?",
+      a: "Ils n'ont aucune application à installer ni compte à créer. Ils scannent le QR code avec leur téléphone, racontent leur passage à voix haute, et c'est terminé. L'IA rédige le compte rendu.",
+    },
+    {
+      q: "Les intervenants extérieurs peuvent-ils l'utiliser ?",
+      a: "Oui, c'est tout l'intérêt. Infirmiers libéraux, kinés, SAAD, SSIAD, SAVS ou bénévoles : chacun transmet de la même façon, quelle que soit sa structure. Le carnet de liaison devient commun.",
+    },
+    {
+      q: "Que voient exactement les proches ?",
+      a: "Uniquement ce que la personne accepte de partager. Les proches reçoivent les nouvelles après chaque passage, écoutent un résumé audio et réagissent depuis leur téléphone. L'échange reste tracé.",
+    },
+    {
+      q: "Que se passe-t-il si l'IA comprend mal ?",
+      a: "Le compte rendu est structuré à partir de l'enregistrement, qui reste consultable. Les plans d'action ne sont jamais publiés sans la validation d'un responsable : l'humain reste dans la boucle.",
+    },
+    {
+      q: "Combien coûte un pilote ?",
+      a: "Rien : Cockpit est gratuit pendant la phase pilote. Nous démarrons sur un premier site, puis nous étendons au reste de votre structure si les résultats sont là.",
+    },
+    {
+      q: "Où sont hébergées nos données ?",
+      a: "Sur une infrastructure certifiée HDS, en France, conforme au RGPD. L'accès est limité par personne accompagnée et chaque consultation est tracée.",
+    },
+  ],
+  more: { label: "Toutes les questions", href: "/faq" },
 };
 
 // ─── FINAL CTA ───────────────────────────────────────────────
 export const finalCta = {
-  eyebrow: "PRÊT À TRACER CHAQUE ÉCHANGE ?",
-  headline: "Voyez Cockpit en 30 minutes.",
-  subheadline:
-    "Démo personnalisée sur vos cas d'usage réels. Sans engagement.",
-  formTitle: "Réserver ma démonstration",
+  eyebrow: "LANCER UN PILOTE",
+  headline: "30 minutes pour voir Cockpit",
+  highlight: "sur vos cas réels.",
+  subheadline: "Une démo adaptée à votre structure, puis un pilote sur un premier site. Sans engagement.",
+  checklist: [
+    "Une démo sur vos cas d'usage",
+    "Gratuit pendant la phase pilote",
+    "Utilisé dès la prochaine visite, sans formation",
+    "S'ajoute à votre logiciel de planning",
+  ],
+  choices: {
+    slot: { title: "Je choisis un créneau", desc: "30 minutes, en visio ou par téléphone.", cta: "Voir les créneaux" },
+    callback: { title: "On me rappelle", desc: "Laissez vos coordonnées, on vous rappelle sous 24 h ouvrées." },
+  },
+  formTitle: "Être rappelé",
   fields: {
     name: { label: "Votre nom", placeholder: "Marie Dupont" },
-    structure: { label: "Nom de la structure", placeholder: "Aide à domicile 44" },
-    email: { label: "Email professionnel", placeholder: "marie@structure.fr" },
+    structure: { label: "Structure", placeholder: "SSIAD du Val, Résidence Les Tilleuls…" },
+    email: { label: "E-mail professionnel", placeholder: "marie@structure.fr" },
     phone: { label: "Téléphone", placeholder: "06 12 34 56 78" },
   },
-  submitLabel: "Réserver ma démonstration",
-  successMessage: "Merci ! Nous vous recontactons sous 24h.",
-  trustItems: [
-    "30 minutes sur vos cas d'usage",
-    "Sans engagement",
-    "Actif en deux heures",
-    "Aucun changement d'outil",
-  ],
+  submitLabel: "Être rappelé",
+  successMessage: "Merci ! Nous vous rappelons sous 24 h ouvrées.",
   contacts: [
-    { name: "Arthur Cesaro", email: "arthur@sahanest.fr", phone: "06 21 09 47 20" },
-    { name: "Jean de Guerre", email: "jean@sahanest.fr", phone: "06 15 43 96 88" },
+    { initials: "AC", name: "Arthur Cesaro", email: "arthur@sahanest.fr", phone: "06 21 09 47 20" },
+    { initials: "JG", name: "Jean de Guerre", email: "jean@sahanest.fr", phone: "06 15 43 96 88" },
   ],
 };
 
 // ─── FOOTER ──────────────────────────────────────────────────
 export const footer = {
-  tagline: "Chaque échange tracé. Chaque preuve prête.",
+  tagline: "Le carnet de liaison vocal, boosté à l'IA.",
   description:
-    "Le hub de coordination et de preuve des services d'aide à domicile.",
+    "Cockpit relie les équipes, les intervenants et les proches autour de chaque personne accompagnée.",
   columns: [
     {
-      title: "Capter",
+      title: "Solutions",
       links: [
-        { label: "Connexion", href: "#connexion" },
-        { label: "CR vocal", href: "#cr-vocal" },
-        { label: "Famille", href: "#famille" },
-        { label: "Analyse", href: "#analyse" },
+        { label: "Aide à domicile (SAAD)", href: "/aide-a-domicile" },
+        { label: "Soins à domicile (SSIAD · SAD)", href: "/soins-a-domicile" },
+        { label: "Résidences seniors", href: "/lieux-de-vie" },
+        { label: "Habitats inclusifs", href: "/lieux-de-vie" },
       ],
     },
     {
-      title: "Exploiter",
+      title: "Produit",
       links: [
-        { label: "Fiche bénéficiaire", href: "#capacites" },
-        { label: "Réclamations", href: "#capacites" },
-        { label: "Réconciliation HAS", href: "#has" },
-        { label: "Avec ou sans Cockpit", href: "#comparatif" },
+        { label: "CR vocal", href: "/#cr-vocal" },
+        { label: "Traçabilité du dialogue", href: "/#tracabilite" },
+        { label: "Points de vigilance", href: "/#modules" },
+        { label: "Preuve et évaluation", href: "/#evaluation" },
+        { label: "Sécurité & conformité", href: "/#securite" },
       ],
     },
     {
       title: "Ressources",
       links: [
-        { label: "Notre histoire", href: "/notre-histoire" },
         { label: "FAQ", href: "/faq" },
+        { label: "Notre histoire", href: "/notre-histoire" },
         { label: "Contact", href: "/contact" },
         { label: "Mentions légales", href: "/mentions-legales" },
         { label: "Confidentialité", href: "/confidentialite" },

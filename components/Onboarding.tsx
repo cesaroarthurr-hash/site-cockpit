@@ -1,39 +1,60 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { onboarding } from "@/lib/content";
-import { Reveal, StaggerGroup, staggerItem } from "./ui/Reveal";
+import SectionHeading from "./ui/SectionHeading";
+import Icon from "./ui/Icon";
+import { Reveal } from "./ui/Reveal";
 
-export default function Onboarding() {
+export default function Onboarding({ note = onboarding.note }: { note?: string }) {
   return (
-    <section id="accompagnement" className="relative overflow-hidden bg-night py-24 text-white">
-      <div className="absolute inset-0 bg-night-grid bg-grid opacity-50" />
-      <div className="absolute bottom-0 left-1/2 h-[400px] w-[700px] -translate-x-1/2 rounded-full bg-[#8DC63F]/10 blur-3xl" />
-
-      <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <Reveal className="mx-auto max-w-3xl text-center">
-          <p className="text-xs font-semibold uppercase tracking-wider text-[#a8d660]">{onboarding.eyebrow}</p>
-          <h2 className="mt-3 font-display text-3xl font-extrabold leading-tight sm:text-4xl lg:text-5xl">
-            {onboarding.headline} <span className="gradient-text-light">{onboarding.highlight}</span>
-          </h2>
-          <p className="mt-5 text-lg leading-relaxed text-white/55">{onboarding.subheadline}</p>
-        </Reveal>
-
-        <div className="relative mt-14">
-          {/* ligne de liaison */}
-          <div className="absolute left-0 right-0 top-7 hidden h-px bg-gradient-to-r from-transparent via-[#8DC63F]/40 to-transparent lg:block" />
-          <StaggerGroup className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {onboarding.steps.map((step) => (
-              <motion.div key={step.n} variants={staggerItem} className="relative">
-                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#8DC63F] font-display text-lg font-extrabold text-white shadow-lg shadow-[#8DC63F]/30">
-                  {step.n}
+    <section id={onboarding.id} className="py-24">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <SectionHeading
+          eyebrow={onboarding.eyebrow}
+          headline={onboarding.headline}
+          highlight={onboarding.highlight}
+          subheadline={onboarding.subheadline}
+        />
+        <div className="mt-14 grid gap-6 md:grid-cols-3">
+          {onboarding.steps.map((s, i) => (
+            <Reveal key={s.n} delay={i * 0.12}>
+              <div className="relative h-full">
+                <p className="text-xs font-bold uppercase tracking-[0.14em] text-gray-900">
+                  <span className="text-brand-600">{s.n}</span>&nbsp;&nbsp;{s.title}
+                </p>
+                <div className="mt-4 overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-lg shadow-gray-900/5">
+                  <div className="flex gap-1.5 border-b border-gray-100 bg-gray-50/80 px-4 py-2.5">
+                    <span className="h-2 w-2 rounded-full bg-gray-200" />
+                    <span className="h-2 w-2 rounded-full bg-gray-200" />
+                    <span className="h-2 w-2 rounded-full bg-gray-200" />
+                  </div>
+                  <div className="space-y-2 p-4">
+                    {s.checklist.map((c) => (
+                      <div key={c} className="flex items-center justify-between rounded-lg bg-gray-50 px-3 py-2">
+                        <span className="flex items-center gap-2 text-sm text-gray-700">
+                          <Icon name="check" className="h-4 w-4 text-brand-600" />
+                          {c}
+                        </span>
+                      </div>
+                    ))}
+                    <div className="flex justify-end pt-1">
+                      <span className={`rounded-full px-3 py-1 text-xs font-bold ${i === 2 ? "bg-[#8DC63F] text-night" : "bg-brand-50 text-brand-700"}`}>
+                        {s.status}
+                      </span>
+                    </div>
+                  </div>
                 </div>
-                <h3 className="mt-4 font-display text-lg font-bold">{step.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-white/55">{step.desc}</p>
-              </motion.div>
-            ))}
-          </StaggerGroup>
+                <p className="mt-4 text-sm leading-relaxed text-gray-500">{s.desc}</p>
+                {i < 2 && (
+                  <Icon name="arrow" className="absolute -right-5 top-[45%] hidden h-5 w-5 text-[#8DC63F] md:block" />
+                )}
+              </div>
+            </Reveal>
+          ))}
         </div>
+        <Reveal className="mx-auto mt-12 max-w-2xl rounded-full bg-brand-50 px-6 py-4 text-center text-sm font-bold text-gray-900">
+          {note}
+        </Reveal>
       </div>
     </section>
   );
